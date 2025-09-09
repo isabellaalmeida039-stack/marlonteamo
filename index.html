@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Algumas coisas tuas que me tornam mais feliz</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #3b0808, #000000);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .container { text-align: center; max-width: 640px; padding: 24px; }
+
+    h1 { 
+      font-size: 2rem; 
+      margin-bottom: 12px; 
+      color: #ffccff; 
+      text-shadow: 2px 2px 5px #000; 
+    }
+
+    p { font-size: 1.1rem; margin-bottom: 24px; }
+
+    .cauldron {
+      font-size: 3rem;
+      background: transparent;
+      border: 2px solid #ffccff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 0 10px rgba(255, 204, 255, .4);
+    }
+
+    .cauldron:hover { transform: scale(1.08); }
+    .cauldron:active { transform: scale(0.96); }
+
+    .spell {
+      opacity: 0;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      transition: opacity .4s ease, color .3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Algumas coisas tuas que me tornam mais feliz ✨</h1>
+    <p>Clique no coração da Bella para uma surpresa!</p>
+
+    <!-- botão de verdade -->
+    <button id="cauldron" class="cauldron" type="button" aria-label="Coração">❤️</button>
+
+    <div id="spell" class="spell"></div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cauldron = document.getElementById("cauldron");
+      const spell = document.getElementById("spell");
+
+      if (!cauldron || !spell) return; // segurança
+
+      const spells = [
+        "Amo quando você me oferece sua carícia e seu toque juntamente de um beijo num dia corrido, assim me trazendo de volta para a terra!",
+        "Amo quando você envolve seus braços em mim durante a noite, pois sabe que sempre estou com frio, mas sabe que eu não iria lhe pedir isso, pois iria te tirar do seu conforto pessoal...",
+        "Me alegro quando você se alegra comigo pelas minhas conquistas, que viram tuas também!",
+        "Amo quando o assunto é crescimento pessoal, você nunca pensa duas vezes para melhorar em algo para manter nossa união duradoura, completa e saúdavel."
+      ];
+
+      cauldron.addEventListener("click", () => {
+        const randomSpell = spells[Math.floor(Math.random() * spells.length)];
+        spell.textContent = randomSpell;
+        spell.style.opacity = "1";
+        // corzinha mágica diferente a cada clique
+        spell.style.color = `hsl(${Math.floor(Math.random() * 360)}, 80%, 70%)`;
+      });
+    });
+  </script>
+</body>
+</html>
